@@ -1,6 +1,7 @@
 {
+  "buildCommand": "bash vercel-node.sh npx --yes pnpm@12.3.4 run build",
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npx --yes pnpm@12.3.4 install --frozen-lockfile",
+  "installCommand": "bash vercel-node.sh npx --yes pnpm@12.3.4 install --frozen-lockfile",
   "git": {
     "deploymentEnabled": {
       "**": false,
