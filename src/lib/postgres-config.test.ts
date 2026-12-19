@@ -12,7 +12,7 @@ describe('postgresConfig', () => {
 
   test('caps connections per instance', () => {
     vi.stubEnv('DATABASE_POOL_MAX', '2');
-    expect(postgresConfig(url)).toEqual({ connectionString: url, max: 2, idleTimeoutMillis: 5000 });
+    expect(postgresConfig(url)).toEqual({ connectionString: url, max: 2, idleTimeoutMillis: 2000 });
   });
 
   test('verifies the host against the given certificate authority', () => {

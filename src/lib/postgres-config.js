@@ -8,7 +8,7 @@
  */
 export function postgresConfig(connectionString) {
   const max = Number(process.env.DATABASE_POOL_MAX) || undefined;
-  const limits = max ? { max, idleTimeoutMillis: 5000 } : {};
+  const limits = max ? { max, idleTimeoutMillis: 2000 } : {};
   const ca = process.env.DATABASE_CA_CERT?.replaceAll('\\n', '\n');
 
   if (!ca) {

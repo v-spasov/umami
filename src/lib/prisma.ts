@@ -10,7 +10,7 @@ import {
   SESSION_COLUMNS,
 } from './constants';
 import { filtersObjectToArray } from './params';
-import { postgresConfig } from './postgres-config';
+import { postgresPool } from './postgres-pool';
 import type { Operator, PropertyFilter, QueryFilters, QueryOptions } from './types';
 
 const log = debug('umami:prisma');
@@ -889,7 +889,7 @@ function getClient() {
 
   const schema = getSchema();
 
-  const baseAdapter = new PrismaPg(postgresConfig(url), { schema });
+  const baseAdapter = new PrismaPg(postgresPool(url), { schema });
 
   const baseClient = new PrismaClient({
     adapter: baseAdapter,
@@ -907,7 +907,7 @@ function getClient() {
     return baseClient;
   }
 
-  const replicaAdapter = new PrismaPg(postgresConfig(replicaUrl), { schema });
+  const replicaAdapter = new PrismaPg(postgresPool(replicaUrl), { schema });
 
   const replicaClient = new PrismaClient({
     adapter: replicaAdapter,
