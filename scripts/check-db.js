@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process';
 import { PrismaPg } from '@prisma/adapter-pg';
 import chalk from 'chalk';
 import { PrismaClient } from '../generated/prisma/client.js';
+import { postgresConfig } from '../src/lib/postgres-config.js';
 
 const MIN_VERSION = '9.4.0';
 const MIN_VERSION_NUM = 90400;
@@ -16,7 +17,7 @@ if (process.env.SKIP_DB_CHECK) {
 const url = new URL(process.env.DATABASE_URL);
 
 const adapter = new PrismaPg(
-  { connectionString: url.toString() },
+  postgresConfig(url.toString()),
   { schema: url.searchParams.get('schema') },
 );
 
